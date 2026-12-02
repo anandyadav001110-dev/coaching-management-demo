@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduManage | Coaching Management System</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172554}
+header{background:#172554;color:white;padding:20px}
+header h2{margin:0}
+header p{margin:6px 0 0;color:#cbd5e1}
+nav{display:flex;gap:8px;padding:12px;background:white;overflow-x:auto}
+nav button{border:0;padding:11px 15px;border-radius:7px;background:#e0e7ff;color:#1e3a8a;white-space:nowrap}
+nav button.active{background:#1e40af;color:white}
+main{padding:15px;max-width:1100px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{background:white;padding:17px;border-radius:12px;margin:10px 0;box-shadow:0 2px 8px #0001}
+.card h3{font-size:14px;color:#64748b;margin-top:0}
+.number{font-size:27px;font-weight:bold}
+input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:7px;margin:5px 0 12px}
+label{font-size:13px;font-weight:bold}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+button.action{background:#1e40af;color:white;border:0;padding:11px 16px;border-radius:7px}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{padding:11px;border-bottom:1px solid #ddd;text-align:left;font-size:13px}
+th{background:#eff6ff}
+.tablewrap{overflow:auto}
+.notice{padding:12px;background:#fef3c7;border-radius:8px;margin-top:12px}
+footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>🎓 EduManage</h2>
+<p>Coaching Institute Management System</p>
+</header>
+
+<nav>
+<button class="active" onclick="showPage('dashboard',this)">Dashboard</button>
+<button onclick="showPage('students',this)">Students</button>
+<button onclick="showPage('fees',this)">Fees</button>
+<button onclick="showPage('attendance',this)">Attendance</button>
+<button onclick="showPage('exams',this)">Exams & Results</button>
+<button onclick="showPage('notices',this)">Notices</button>
+</nav>
+
+<main>
+
+<section id="dashboard" class="page active">
+<h2>Dashboard</h2>
+<p>Bright Future Coaching Institute</p>
+
+<div class="cards">
+<div class="card">
+<h3>Total Students</h3>
+<div class="number" id="total">0</div>
+</div>
+<div class="card">
+<h3>Total Collection</h3>
+<div class="number" id="collection">₹0</div>
+</div>
+<div class="card">
+<h3>Pending Fees</h3>
+<div class="number" id="pending">₹0</div>
+</div>
+<div class="card">
+<h3>Present Today</h3>
+<div class="number" id="present">0</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Institute Management</h3>
+Classes: 5th to 12th<br><br>
+Monthly Fee Records<br><br>
+Student Attendance<br><br>
+Exam and Result Management
+</div>
+
+<div class="notice">
+यह एक Demo Website है। इसमें डाला गया डेटा इसी ब्राउज़र में सेव होगा।
+</div>
+</section>
+
+<section id="students" class="page">
+<h2>Student Management</h2>
+
+<div class="card">
+<h3>Add New Student</h3>
+
+<div class="formgrid">
+<div>
+<label>Student Name</label>
+<input id="sname" placeholder="Student Name">
+</div>
+
+<div>
+<label>Mobile Number</label>
+<input id="smobile" placeholder="Mobile Number">
+</div>
+
+<div>
+<label>Class</label>
+<select id="sclass">
+<option>5th</option>
+<option>6th</option>
+<option>7th</option>
+<option>8th</option>
+<option>9th</option>
+<option>10th</option>
+<option>11th</option>
+<option>12th</option>
+</select>
+</div>
+
+<div>
+<label>Monthly Fees</label>
+<input id="sfee" type="number" placeholder="Monthly Fees">
+</div>
+</div>
+
+<button class="action" onclick="addStudent()">+ Add Student</button>
+</div>
+
+<div class="card">
+<h3>Student List</h3>
+<input id="search" placeholder="Search student..." oninput="renderStudents()">
+
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Mobile</th>
+<th>Class</th>
+<th>Monthly Fee</th>
+</tr>
+</thead>
+<tbody id="studentRows"></tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="fees" class="page">
+<h2>Monthly Fee Management</h2>
+
+<div class="card">
+<h3>Receive Fee Payment</h3>
+<div class="formgrid">
+<div>
+<label>Student Name</label>
+<input id="feeName" placeholder="Student Name">
+</div>
+<div>
+<label>Amount Paid</label>
+<input id="feeAmount" type="number" placeholder="Amount">
+</div>
+<div>
+<label>Payment Mode</label>
+<select id="feeMode">
+<option>Cash</option>
+<option>UPI</option>
+<option>Bank Transfer</option>
+</select>
+</div>
+<div>
+<label>Payment Date</label>
+<input id="feeDate" type="date">
+</div>
+</div>
+<button class="action" onclick="addFee()">Save Payment</button>
+</div>
+
+<div class="card">
+<h3>Payment History</h3>
+<div class="tablewrap">
+<table>
+<thead>
+<tr><th>Date</th><th>Student</th><th>Amount</th><th>Mode</th></tr>
+</thead>
+<tbody id="feeRows"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="attendance" class="page">
+<h2>Attendance Management</h2>
+
+<div class="card">
+<h3>Mark Attendance</h3>
+<div class="formgrid">
+<div>
+<label>Student Name</label>
+<input id="attName" placeholder="Student Name">
+</div>
+<div>
+<label>Date</label>
+<input id="attDate" type="date">
+</div>
+<div>
+<label>Attendance Status</label>
+<select id="attStatus">
+<option>Present</option>
+<option>Absent</option>
+</select>
+</div>
+</div>
+<button class="action" onclick="addAttendance()">Save Attendance</button>
+</div>
+
+<div class="card">
+<h3>Attendance Records</h3>
+<div class="tablewrap">
+<table>
+<thead>
+<tr><th>Date</th><th>Student</th><th>Status</th></tr>
+</thead>
+<tbody id="attendanceRows"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="exams" class="page">
+<h2>Exams & Results</h2>
+
+<div class="card">
+<h3>Add Exam Result</h3>
+<div class="formgrid">
+<div>
+<label>Student Name</label>
+<input id="examName" placeholder="Student Name">
+</div>
+<div>
+<label>Exam Name</label>
+<input id="examTitle" placeholder="Monthly Test">
+</div>
+<div>
+<label>Maximum Marks</label>
+<input id="examMax" type="number" placeholder="100">
+</div>
+<div>
+<label>Obtained Marks</label>
+<input id="examMarks" type="number" placeholder="85">
+</div>
+</div>
+<button class="action" onclick="addExam()">Save Result</button>
+</div>
+
+<div class="card">
+<h3>Result Records</h3>
+<div class="tablewrap">
+<table>
+<thead>
+<tr><th>Student</th><th>Exam</th><th>Maximum Marks</th><th>Obtained Marks</th><th>Percentage</th></tr>
+</thead>
+<tbody id="examRows"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="notices" class="page">
+<h2>Notice Board</h2>
+<div class="card">
+<h3>Publish New Notice</h3>
+<input id="noticeTitle" placeholder="Notice Heading">
+<input id="noticeText" placeholder="Notice Details">
+<button class="action" onclick="addNotice()">Publish Notice</button>
+</div>
+<div class="card">
+<h3>Published Notices</h3>
+<div id="noticeList"></div>
+</div>
+</section>
+</main>
+
+<footer>
+EduManage Coaching Management Demo | Demo Version 1.0
+</footer>
+
+<script>
+let students=JSON.parse(localStorage.getItem("students")||"[]");
+let fees=JSON.parse(localStorage.getItem("fees")||"[]");
+let attendance=JSON.parse(localStorage.getItem("attendance")||"[]");
+let exams=JSON.parse(localStorage.getItem("exams")||"[]");
+let notices=JSON.parse(localStorage.getItem("notices")||"[]");
+
+function saveData(){
+ localStorage.setItem("students",JSON.stringify(students));
+ localStorage.setItem("fees",JSON.stringify(fees));
+ localStorage.setItem("attendance",JSON.stringify(attendance));
+ localStorage.setItem("exams",JSON.stringify(exams));
+ localStorage.setItem("notices",JSON.stringify(notices));
+}
+
+function showPage(id,btn){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+}
+
+function addStudent(){
+ let name=document.getElementById("sname").value.trim();
+ let mobile=document.getElementById("smobile").value.trim();
+ let cls=document.getElementById("sclass").value;
+ let fee=Number(document.getElementById("sfee").value);
+ if(!name||!mobile||!fee){alert("सभी जानकारी भरें");return}
+ students.push({id:"STU"+String(students.length+1).padStart(3,"0"),name,mobile,cls,fee});
+ saveData();
+ document.getElementById("sname").value="";
+ document.getElementById("smobile").value="";
+ document.getElementById("sfee").value="";
+ renderAll();
+ alert("Student जोड़ दिया गया");
+}
+
+function renderStudents(){
+ let q=(document.getElementById("search")?.value||"").toLowerCase();
+ document.getElementById("studentRows").innerHTML=students
+ .filter(s=>s.name.toLowerCase().includes(q)||s.id.toLowerCase().includes(q))
+ .map(s=>`<tr><td>${s.id}</td><td>${s.name}</td><td>${s.mobile}</td><td>${s.cls}</td><td>₹${s.fee}</td></tr>`).join("");
+}
+
+function addFee(){
+ let name=document.getElementById("feeName").value.trim();
+ let amount=Number(document.getElementById("feeAmount").value);
+ let mode=document.getElementById("feeMode").value;
+ let date=document.getElementById("feeDate").value;
+ if(!name||amount<=0||!date){alert("सही जानकारी भरें");return}
+ fees.push({name,amount,mode,date});
+ saveData();renderAll();
+ document.getElementById("feeName").value="";
+ document.getElementById("feeAmount").value="";
+ alert("Payment रिकॉर्ड सेव हो गया");
+}
+
+function addAttendance(){
+ let name=document.getElementById("attName").value.trim();
+ let date=document.getElementById("attDate").value;
+ let status=document.getElementById("attStatus").value;
+ if(!name||!date){alert("जानकारी भरें");return}
+ attendance.push({name,date,status});
+ saveData();renderAll();
+ document.getElementById("attName").value="";
+ alert("Attendance सेव हो गई");
+}
+
+function addExam(){
+ let name=document.getElementById("examName").value.trim();
+ let title=document.getElementById("examTitle").value.trim();
+ let max=Number(document.getElementById("examMax").value);
+ let marks=Number(document.getElementById("examMarks").value);
+ if(!name||!title||max<=0||marks<0||marks>max){alert("सही जानकारी भरें");return}
+ exams.push({name,title,max,marks});
+ saveData();renderAll();
+ alert("Result सेव हो गया");
+}
+
+function addNotice(){
+ let title=document.getElementById("noticeTitle").value.trim();
+ let detail=document.getElementById("noticeText").value.trim();
+ if(!title||!detail){alert("Notice की जानकारी भरें");return}
+ notices.push({title,detail,date:new Date().toLocaleDateString("en-IN")});
+ saveData();renderAll();
+ document.getElementById("noticeTitle").value="";
+ document.getElementById("noticeText").value="";
+ alert("Notice प्रकाशित हो गया");
+}
+
+function renderAll(){
+ renderStudents();
+
+ document.getElementById("feeRows").innerHTML=fees.map(f=>
+ `<tr><td>${f.date}</td><td>${f.name}</td><td>₹${f.amount}</td><td>${f.mode}</td></tr>`).join("");
+
+ document.getElementById("attendanceRows").innerHTML=attendance.map(a=>
+ `<tr><td>${a.date}</td><td>${a.name}</td><td>${a.status}</td></tr>`).join("");
+
+ document.getElementById("examRows").innerHTML=exams.map(e=>
+ `<tr><td>${e.name}</td><td>${e.title}</td><td>${e.max}</td><td>${e.marks}</td><td>${(e.marks/e.max*100).toFixed(1)}%</td></tr>`).join("");
+
+ document.getElementById("noticeList").innerHTML=notices.map(n=>
+ `<div class="notice"><b>${n.title}</b><p>${n.detail}</p><small>${n.date}</small></div>`).join("");
+
+ document.getElementById("total").textContent=students.length;
+ document.getElementById("collection").textContent="₹"+fees.reduce((sum,f)=>sum+f.amount,0);
+ document.getElementById("pending").textContent="₹"+students.reduce((sum,s)=>sum+s.fee,0);
+ document.getElementById("present").textContent=attendance.filter(a=>a.status==="Present").length;
+}
+
+renderAll();
+</script>
+</body>
+</html>
